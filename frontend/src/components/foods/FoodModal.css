@@ -1,0 +1,627 @@
+/* ==========================================
+   FOOD MODAL
+   PART 1
+========================================== */
+
+/* =========================
+   Overlay
+========================= */
+
+.modal-overlay{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,.65);
+    backdrop-filter:blur(8px);
+    z-index:9999;
+    animation:fadeIn .25s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+    }
+    to{
+        opacity:1;
+    }
+}
+
+/* =========================
+   Modal
+========================= */
+
+.food-modal{
+    position:relative;
+
+    width:880px;
+    max-width:92vw;
+
+    background:#fff;
+
+    border-radius:26px;
+
+    overflow:hidden;
+
+    display:grid;
+
+    grid-template-columns:46% 54%;
+
+    box-shadow:0 30px 80px rgba(0,0,0,.30);
+
+    animation:popup .30s ease;
+}
+
+@keyframes popup{
+
+    from{
+        transform:translateY(15px) scale(.96);
+        opacity:0;
+    }
+
+    to{
+        transform:translateY(0) scale(1);
+        opacity:1;
+    }
+
+}
+
+/* =========================
+   Left Image
+========================= */
+
+.modal-left{
+    overflow:hidden;
+    background:#f5f5f5;
+}
+
+.modal-left img{
+
+    width:100%;
+    height:100%;
+
+    display:block;
+
+    object-fit:cover;
+
+    transition:.45s;
+}
+
+.modal-left:hover img{
+
+    transform:scale(1.06);
+}
+
+/* =========================
+   Right Content
+========================= */
+
+.modal-right{
+
+    position:relative;
+
+    display:flex;
+    flex-direction:column;
+
+    padding:30px 34px;
+}
+
+/* =========================
+   Close Button
+========================= */
+
+.close-btn{
+
+    position:absolute;
+
+    top:18px;
+    right:18px;
+
+    width:38px;
+    height:38px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#fff;
+
+    color:#222;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    box-shadow:0 8px 22px rgba(0,0,0,.15);
+
+    transition:.25s;
+
+    z-index:20;
+}
+
+.close-btn:hover{
+
+    background:#ff6b35;
+
+    color:#fff;
+}
+
+/* =========================
+   Title
+========================= */
+
+.modal-right h2{
+
+    font-size:50px;
+
+    font-weight:800;
+
+    color:#222;
+
+    line-height:1.08;
+
+    margin:0 0 18px;
+
+    max-width:85%;
+}
+
+/* =========================
+   Rating
+========================= */
+
+.food-modal-rating{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    width:max-content;
+
+    padding:10px 18px;
+
+    border-radius:40px;
+
+    background:#FFF7ED;
+
+    color:#ff7a18;
+
+    font-size:16px;
+
+    font-weight:700;
+
+    margin-bottom:20px;
+}
+
+.food-modal-rating svg{
+
+    font-size:15px;
+}
+
+.food-modal-rating span{
+
+    font-weight:700;
+}
+
+.food-modal-rating small{
+
+    color:#777;
+
+    font-size:14px;
+
+    font-weight:600;
+}
+/* ==========================================
+   FOOD MODAL
+   PART 2
+========================================== */
+
+/* =========================
+   Delivery Chip
+========================= */
+
+.delivery-time{
+
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+
+    width:max-content;
+
+    padding:10px 18px;
+
+    border-radius:40px;
+
+    background:#ECFDF3;
+
+    color:#16A34A;
+
+    font-size:15px;
+
+    font-weight:700;
+
+    margin-bottom:12px;
+}
+
+/* =========================
+   Offer Chip
+========================= */
+
+.offer-chip{
+
+    display:inline-flex;
+    align-items:center;
+
+    width:max-content;
+
+    padding:9px 16px;
+
+    border-radius:30px;
+
+    background:#FFF3E8;
+
+    color:#FF6B35;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    margin-bottom:16px;
+}
+
+/* =========================
+   Price
+========================= */
+
+.modal-price{
+
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    margin-bottom:18px;
+}
+
+.modal-discount{
+
+    font-size:46px;
+
+    font-weight:800;
+
+    color:#FF6B35;
+
+    line-height:1;
+}
+
+.modal-original{
+
+    font-size:24px;
+
+    color:#999;
+
+    text-decoration:line-through;
+}
+
+/* =========================
+   Description
+========================= */
+
+.modal-right p{
+
+    color:#666;
+
+    font-size:15px;
+
+    
+
+    margin-bottom:18px;
+    line-height:1.55;
+}
+
+/* =========================
+   Quantity
+========================= */
+
+.quantity{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:22px;
+
+    margin:12px 0 18px;
+}
+
+.quantity button{
+
+    width:46px;
+    height:46px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:linear-gradient(135deg,#ff7a18,#ff512f);
+
+    color:#fff;
+
+    font-size:22px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.quantity button:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:0 10px 22px rgba(255,107,53,.35);
+}
+
+.quantity span{
+
+    min-width:32px;
+
+    text-align:center;
+
+    font-size:24px;
+
+    font-weight:700;
+
+    color:#222;
+}
+/* ==========================================
+   FOOD MODAL
+   PART 3
+========================================== */
+
+/* =========================
+   Buttons
+========================= */
+
+.modal-buttons{
+
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    margin-top:20px;
+}
+
+.modal-cart-btn{
+
+    flex:1;
+
+    height:52px;
+    width: 100%;
+    border:none;
+
+    border-radius:14px;
+
+    background:linear-gradient(135deg,#ff7a18,#ff512f);
+
+    color:#fff;
+
+    font-size:16px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    transition:.30s;
+}
+
+.modal-cart-btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:0 14px 30px rgba(255,107,53,.35);
+}
+
+.modal-cart-btn:active{
+
+    transform:scale(.98);
+}
+
+/* =========================
+   Wishlist Button
+========================= */
+
+.modal-wish-btn{
+
+    width:52px;
+    height:52px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#FFF2ED;
+
+    color:#ff5a5a;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    cursor:pointer;
+
+    font-size:20px;
+
+    transition:.3s;
+}
+
+.modal-wish-btn:hover{
+
+    background:#ff5a5a;
+
+    color:#fff;
+
+    transform:scale(1.08);
+}
+
+/* =========================
+   Scrollbar
+========================= */
+
+.modal-right::-webkit-scrollbar{
+    width:6px;
+}
+
+.modal-right::-webkit-scrollbar-thumb{
+    background:#ddd;
+    border-radius:20px;
+}
+
+/* =========================
+   Mobile Responsive
+========================= */
+
+@media (max-width:768px){
+
+    .food-modal{
+
+        width:95%;
+        grid-template-columns:1fr;
+    }
+
+    .modal-left{
+
+        height:250px;
+    }
+
+    .modal-right{
+
+        padding:24px;
+        display:flex;
+    flex-direction:column;
+    }
+
+    .modal-right h2{
+        font-size:44px;
+        line-height:1.05;
+        margin-bottom:14px;
+    }
+
+    .food-modal-rating{
+
+        font-size:14px;
+        padding:8px 14px;
+        margin-bottom:14px;
+    }
+
+    .delivery-time,
+    .offer-chip{
+
+        font-size:13px;
+    }
+
+    .modal-discount{
+
+        font-size:34px;
+    }
+
+    .modal-original{
+
+        font-size:20px;
+    }
+
+    .quantity{
+
+        gap:18px;
+    }
+
+    .quantity button{
+
+        width:42px;
+        height:42px;
+    }
+
+    .modal-buttons{
+        flex-direction:column;
+        gap:12px;
+
+      
+    }
+
+    
+
+    .modal-wish-btn{
+
+        width:100%;
+        height:50px;
+    }
+
+}
+
+/* =========================
+   Large Desktop
+========================= */
+
+@media (min-width:1400px){
+
+    .food-modal{
+
+        width:920px;
+    }
+
+}
+/* =========================
+   MODAL WISHLIST BUTTON
+========================= */
+
+.modal-wish-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+    transition: all 0.2s ease;
+  }
+  
+  .modal-wish-btn:hover {
+    border-color: #ff5200;
+    color: #ff5200;
+    transform: scale(1.05);
+  }
+  
+  /* Wishlist Active */
+  
+  .modal-wish-btn.liked {
+    background: #fff1f2;
+    border-color: #fecdd3;
+    color: #ef4444;
+  }
+  
+  .modal-wish-btn.liked svg {
+    color: #ef4444;
+  }
+  
+  /* Click/Disabled */
+  
+  .modal-wish-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }

@@ -1,0 +1,608 @@
+/* =========================================================
+   RESTAURANTS PAGE
+========================================================= */
+
+.restaurants-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 0 30px 70px;
+    box-sizing: border-box;
+  
+    background: linear-gradient(
+      180deg,
+      #fffaf6 0%,
+      #fff8f3 45%,
+      #faf7f3 100%
+    );
+  }
+  
+  /* =========================================================
+     HERO
+  ========================================================= */
+  
+  .restaurants-page .restaurant-hero {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 42px 20px 30px;
+    text-align: center;
+    box-sizing: border-box;
+  }
+  
+  .restaurants-page .restaurant-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  
+    padding: 8px 16px;
+    margin-bottom: 14px;
+  
+    border-radius: 30px;
+  
+    background: #fff0e9;
+    color: #ff5a1f;
+  
+    font-size: 13px;
+    font-weight: 700;
+  }
+  
+  .restaurants-page .restaurant-badge-icon {
+    font-size: 15px;
+  }
+  
+  .restaurants-page .restaurant-hero h1 {
+    margin: 0;
+  
+    color: #111827;
+  
+    font-size: clamp(38px, 5vw, 54px);
+    line-height: 1.1;
+  
+    font-weight: 800;
+    letter-spacing: -1.2px;
+  }
+  
+  .restaurants-page .restaurant-hero h1 span {
+    color: #ff5a1f;
+  }
+  
+  .restaurants-page .restaurant-hero p {
+    max-width: 620px;
+  
+    margin: 14px auto 26px;
+  
+    color: #6b7280;
+  
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  
+  /* =========================================================
+     SEARCH
+  ========================================================= */
+  
+  .restaurants-page .restaurant-search-box {
+    width: min(560px, 100%);
+    height: 54px;
+  
+    margin: 0 auto;
+  
+    display: flex;
+    align-items: center;
+  
+    padding: 0 18px;
+  
+    box-sizing: border-box;
+  
+    background: #ffffff;
+  
+    border: 1px solid #ececec;
+    border-radius: 14px;
+  
+    box-shadow: 0 3px 12px rgba(17, 24, 39, 0.05);
+  
+    transition: 0.2s ease;
+  }
+  
+  .restaurants-page .restaurant-search-box:hover {
+    border-color: #ffcbb0;
+  }
+  
+  .restaurants-page .restaurant-search-box:focus-within {
+    border-color: #ff6b35;
+  
+    box-shadow:
+      0 0 0 3px rgba(255, 107, 53, 0.12);
+  }
+  
+  .restaurants-page .restaurant-search-icon {
+    flex-shrink: 0;
+  
+    margin-right: 12px;
+  
+    color: #9ca3af;
+  
+    font-size: 17px;
+  }
+  
+  .restaurants-page .restaurant-search-box input {
+    width: 100%;
+    min-width: 0;
+  
+    border: none;
+    outline: none;
+  
+    background: transparent;
+  
+    color: #222;
+  
+    font-size: 15px;
+    font-weight: 500;
+  }
+  
+  .restaurants-page .restaurant-search-box input::placeholder {
+    color: #9ca3af;
+  }
+  
+  /* =========================================================
+     RESTAURANT LIST SECTION
+  ========================================================= */
+  
+  .restaurants-page .restaurant-section {
+    width: 100%;
+    max-width: 1250px;
+  
+    margin: 0 auto;
+  
+    padding: 35px 0 0;
+  
+    box-sizing: border-box;
+  }
+  
+  /* =========================================================
+     SECTION HEADING
+  ========================================================= */
+  
+  .restaurants-page .section-heading {
+    width: 100%;
+  
+    margin-bottom: 25px;
+  
+    text-align: left;
+  }
+  
+  .restaurants-page .section-heading span {
+    display: inline-flex;
+  
+    align-items: center;
+  
+    margin-bottom: 7px;
+  
+    color: #ff6b35;
+  
+    font-size: 14px;
+    font-weight: 700;
+  }
+  
+  .restaurants-page .section-heading h2 {
+    margin: 0;
+  
+    color: #172033;
+  
+    font-size: 32px;
+    line-height: 1.2;
+  
+    font-weight: 800;
+  }
+  
+  /* =========================================================
+     GRID
+  ========================================================= */
+  
+  .restaurants-page .restaurant-grid {
+    width: 100%;
+  
+    display: grid;
+  
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  
+    gap: 24px;
+  
+    align-items: start;
+  }
+  
+  /* =========================================================
+     CARD
+  ========================================================= */
+  
+  .restaurants-page .restaurant-card {
+    width: 100%;
+    min-width: 0;
+  
+    background: #ffffff;
+  
+    border: 1px solid #eef0f3;
+  
+    border-radius: 18px;
+  
+    overflow: hidden;
+  
+    box-shadow:
+      0 6px 20px rgba(17, 24, 39, 0.07);
+  
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  
+  .restaurants-page .restaurant-card:hover {
+    transform: translateY(-5px);
+  
+    box-shadow:
+      0 16px 35px rgba(17, 24, 39, 0.12);
+  }
+  
+  /* =========================================================
+     CARD IMAGE
+  ========================================================= */
+  
+  .restaurants-page .restaurant-image {
+    position: relative;
+  
+    width: 100%;
+    height: 250px;
+  
+    overflow: hidden;
+  
+    background: #f3f4f6;
+  }
+  
+  .restaurants-page .restaurant-image img {
+    width: 100%;
+    height: 100%;
+  
+    display: block;
+  
+    object-fit: cover;
+  
+    transition: transform 0.5s ease;
+  }
+  
+  .restaurants-page .restaurant-card:hover
+  .restaurant-image img {
+    transform: scale(1.05);
+  }
+  
+  /* =========================================================
+     IMAGE OVERLAY
+  ========================================================= */
+  
+  .restaurants-page .restaurant-image::after {
+    content: "";
+  
+    position: absolute;
+  
+    inset: 0;
+  
+    background:
+      linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.35),
+        rgba(0, 0, 0, 0) 50%
+      );
+  
+    pointer-events: none;
+  }
+  
+  /* =========================================================
+     RATING
+  ========================================================= */
+  
+  .restaurants-page .rating {
+    position: absolute;
+  
+    top: 14px;
+    right: 14px;
+  
+    z-index: 3;
+  
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  
+    padding: 7px 11px;
+  
+    background: rgba(255, 255, 255, 0.96);
+  
+    border-radius: 30px;
+  
+    color: #222;
+  
+    font-size: 13px;
+    font-weight: 700;
+  
+    box-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+  
+  /* =========================================================
+     WISHLIST
+  ========================================================= */
+  
+  .restaurants-page .wishlist-btn {
+    position: absolute;
+  
+    top: 14px;
+    left: 14px;
+  
+    z-index: 3;
+  
+    width: 40px;
+    height: 40px;
+  
+    padding: 0;
+  
+    border: none;
+  
+    border-radius: 50%;
+  
+    background: rgba(255, 255, 255, 0.96);
+  
+    color: #ff4d4f;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    font-size: 16px;
+  
+    cursor: pointer;
+  
+    box-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.12);
+  
+    transition: 0.2s ease;
+  }
+  
+  .restaurants-page .wishlist-btn:hover,
+  .restaurants-page .wishlist-btn.liked {
+    background: #ff4d4f;
+    color: #ffffff;
+  }
+  
+  .restaurants-page .wishlist-btn:active {
+    transform: scale(0.9);
+  }
+  
+  /* =========================================================
+     STATUS
+  ========================================================= */
+  
+  .restaurants-page .status {
+    position: absolute;
+  
+    left: 14px;
+    bottom: 14px;
+  
+    z-index: 3;
+  
+    padding: 6px 12px;
+  
+    border-radius: 30px;
+  
+    background: rgba(22, 163, 74, 0.18);
+  
+    color: #16a34a;
+  
+    font-size: 12px;
+    font-weight: 700;
+  }
+  
+  .restaurants-page .status-closed {
+    background: rgba(220, 38, 38, 0.18);
+  
+    color: #dc2626;
+  }
+  
+  /* =========================================================
+     CONTENT
+  ========================================================= */
+  
+  .restaurants-page .restaurant-content {
+    padding: 20px 20px 20px;
+  }
+  
+  .restaurants-page .restaurant-content h3 {
+    margin: 0 0 5px;
+  
+    color: #172033;
+  
+    font-size: 21px;
+    line-height: 1.25;
+  
+    font-weight: 800;
+  }
+  
+  .restaurants-page .restaurant-content p {
+    margin: 0 0 12px;
+  
+    color: #8a8f98;
+  
+    font-size: 14px;
+  }
+  
+  /* =========================================================
+     FOOTER / LOCATION
+  ========================================================= */
+  
+  .restaurants-page .restaurant-footer {
+    display: flex;
+    align-items: center;
+  
+    color: #555;
+  
+    font-size: 14px;
+    font-weight: 600;
+  }
+  
+  .restaurants-page .restaurant-footer span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  
+  /* =========================================================
+     DELIVERY
+  ========================================================= */
+  
+  .restaurants-page .restaurant-delivery {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  
+    margin-top: 14px;
+  
+    color: #ff6b35;
+  
+    font-size: 14px;
+    font-weight: 700;
+  }
+  
+  /* =========================================================
+     VIEW MENU
+  ========================================================= */
+  
+  .restaurants-page .view-menu-btn {
+    width: 100%;
+  
+    margin-top: 16px;
+  
+    padding: 13px;
+  
+    border: none;
+  
+    border-radius: 12px;
+  
+    background: #ff6b35;
+  
+    color: #ffffff;
+  
+    font-size: 15px;
+    font-weight: 700;
+  
+    cursor: pointer;
+  
+    transition:
+      background 0.2s ease,
+      transform 0.2s ease;
+  }
+  
+  .restaurants-page .view-menu-btn:hover {
+    background: #e85a28;
+  
+    transform: translateY(-1px);
+  }
+  
+  /* =========================================================
+     NO RESULT
+  ========================================================= */
+  
+  .restaurants-page .restaurants-message {
+    width: 100%;
+    max-width: 700px;
+  
+    margin: 40px auto;
+  
+    padding: 40px 20px;
+  
+    text-align: center;
+  
+    background: #ffffff;
+  
+    border-radius: 16px;
+  
+    color: #555;
+  
+    box-shadow:
+      0 4px 16px rgba(0, 0, 0, 0.06);
+  }
+  
+  /* =========================================================
+     TABLET
+  ========================================================= */
+  
+  @media (max-width: 1000px) {
+  
+    .restaurants-page .restaurant-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  
+  }
+  
+  /* =========================================================
+     MOBILE
+  ========================================================= */
+  
+  @media (max-width: 700px) {
+  
+    .restaurants-page {
+      padding: 0 16px 45px;
+    }
+  
+    .restaurants-page .restaurant-hero {
+      padding: 30px 5px 25px;
+    }
+  
+    .restaurants-page .restaurant-hero h1 {
+      font-size: 36px;
+    }
+  
+    .restaurants-page .restaurant-hero p {
+      font-size: 14px;
+    }
+  
+    .restaurants-page .restaurant-search-box {
+      width: 100%;
+      height: 50px;
+    }
+  
+    .restaurants-page .restaurant-section {
+      padding-top: 25px;
+    }
+  
+    .restaurants-page .section-heading {
+      text-align: center;
+    }
+  
+    .restaurants-page .section-heading h2 {
+      font-size: 28px;
+    }
+  
+    .restaurants-page .restaurant-grid {
+      grid-template-columns: 1fr;
+  
+      gap: 20px;
+    }
+  
+    .restaurants-page .restaurant-image {
+      height: 230px;
+    }
+  
+  }
+  
+  /* =========================================================
+     SMALL MOBILE
+  ========================================================= */
+  
+  @media (max-width: 450px) {
+  
+    .restaurants-page .restaurant-hero h1 {
+      font-size: 31px;
+    }
+  
+    .restaurants-page .restaurant-image {
+      height: 210px;
+    }
+  
+  }

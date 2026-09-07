@@ -1,0 +1,1293 @@
+/* =========================================================
+   HOME PAGE
+========================================================= */
+
+.home-page {
+    width: 100%;
+    min-height: 100vh;
+    box-sizing: border-box;
+  
+    background: linear-gradient(
+      180deg,
+      #fffaf6 0%,
+      #fff8f3 45%,
+      #faf7f3 100%
+    );
+  
+    color: #172033;
+  }
+  
+  
+  /* =========================================================
+     HERO SECTION
+  ========================================================= */
+  
+  .home-page .hero-section {
+    width: 100%;
+    max-width: 1350px;
+  
+    margin: 0 auto;
+    padding: 50px 30px 40px;
+  
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  
+    gap: 50px;
+  
+    box-sizing: border-box;
+  }
+  
+  
+  /* =========================================================
+     HERO LEFT
+  ========================================================= */
+  
+  .home-page .hero-left {
+    flex: 1.1;
+    min-width: 0;
+  }
+  
+  .home-page .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  
+    padding: 8px 16px;
+  
+    background: #fff1eb;
+    color: #ff6b35;
+  
+    border-radius: 30px;
+  
+    font-size: 13.5px;
+    font-weight: 700;
+  
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  
+    margin-bottom: 20px;
+  
+    box-shadow:
+      0 4px 12px rgba(255, 107, 53, 0.08);
+  }
+  
+  .home-page .hero-left h1 {
+    margin: 0 0 20px;
+  
+    font-size: 52px;
+    line-height: 1.15;
+  
+    color: #0f172a;
+  
+    font-weight: 800;
+  
+    letter-spacing: -1.2px;
+  }
+  
+  .home-page .hero-left h1 span {
+    color: #ff6b35;
+  
+    background: linear-gradient(
+      135deg,
+      #ff6b35 0%,
+      #ff3d00 100%
+    );
+  
+    -webkit-background-clip: text;
+    background-clip: text;
+  
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .home-page .hero-left p {
+    max-width: 500px;
+  
+    margin: 0 0 32px;
+  
+    font-size: 16.5px;
+    line-height: 1.7;
+  
+    color: #475569;
+  
+    font-weight: 500;
+  }
+  
+  
+  /* =========================================================
+     HERO BUTTONS
+  ========================================================= */
+  
+  .home-page .hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  
+  .home-page .order-btn,
+  .home-page .menu-btn-hero {
+    padding: 14px 28px;
+  
+    border-radius: 12px;
+  
+    font-size: 15px;
+    font-weight: 700;
+  
+    cursor: pointer;
+  
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      background 0.25s ease;
+  }
+  
+  .home-page .order-btn {
+    background: linear-gradient(
+      135deg,
+      #ff6b35 0%,
+      #ff4500 100%
+    );
+  
+    color: #fff;
+  
+    border: none;
+  
+    box-shadow:
+      0 8px 22px rgba(255, 107, 53, 0.3);
+  }
+  
+  .home-page .order-btn:hover {
+    transform: translateY(-3px);
+  
+    box-shadow:
+      0 12px 28px rgba(255, 107, 53, 0.4);
+  }
+  
+  .home-page .menu-btn-hero {
+    background: #fff;
+  
+    color: #334155;
+  
+    border: 1px solid #cbd5e1;
+  
+    box-shadow:
+      0 2px 6px rgba(0, 0, 0, 0.02);
+  }
+  
+  .home-page .menu-btn-hero:hover {
+    background: #f8fafc;
+  
+    color: #ff6b35;
+  
+    border-color: #ffb69d;
+  
+    transform: translateY(-3px);
+  
+    box-shadow:
+      0 6px 16px rgba(0, 0, 0, 0.05);
+  }
+  
+  
+  /* =========================================================
+     HERO RIGHT
+  ========================================================= */
+  
+  .home-page .hero-right {
+    flex: 1.2;
+  
+    position: relative;
+  
+    width: 100%;
+    max-width: 620px;
+  
+    min-height: 430px;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  
+  /* =========================================================
+     HERO IMAGE
+  ========================================================= */
+  
+  .home-page .hero-food-image {
+    width: 460px;
+    height: 330px;
+  
+    border-radius: 24px;
+  
+    overflow: hidden;
+  
+    border: 4px solid #fff;
+  
+    box-shadow:
+      0 25px 50px -12px rgba(15, 23, 42, 0.22);
+  
+    position: relative;
+    z-index: 1;
+  
+    transition:
+      transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.4s ease;
+  }
+  
+  .home-page .hero-food-image img {
+    width: 100%;
+    height: 100%;
+  
+    display: block;
+  
+    object-fit: cover;
+  
+    transition:
+      transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .home-page .hero-food-image:hover {
+    transform: translateY(-6px) scale(1.02);
+  
+    box-shadow:
+      0 30px 60px -10px rgba(255, 107, 53, 0.25);
+  }
+  
+  .home-page .hero-food-image:hover img {
+    transform: scale(1.08);
+  }
+  
+  
+  /* =========================================================
+     HERO FLOATING CARDS
+  ========================================================= */
+  
+  .home-page .hero-stat-card {
+    position: absolute;
+  
+    width: 185px;
+    min-height: 64px;
+  
+    padding: 10px 12px;
+  
+    display: flex;
+    align-items: center;
+  
+    gap: 10px;
+  
+    background: rgba(255, 255, 255, 0.96);
+  
+    backdrop-filter: blur(10px);
+  
+    border: 1px solid rgba(226, 232, 240, 0.8);
+  
+    border-radius: 14px;
+  
+    box-shadow:
+      0 10px 25px rgba(15, 23, 42, 0.08);
+  
+    z-index: 5;
+  
+    box-sizing: border-box;
+  
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  
+  .home-page .hero-stat-card:hover {
+    transform: translateY(-6px) scale(1.03);
+  
+    box-shadow:
+      0 16px 36px rgba(255, 107, 53, 0.18);
+  }
+  
+  .home-page .hero-stat-icon {
+    width: 36px;
+    height: 36px;
+  
+    flex-shrink: 0;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    border-radius: 10px;
+  
+    font-size: 16px;
+  
+    background: #fff1eb;
+  }
+  
+  .home-page .hero-stat-card div {
+    display: flex;
+    flex-direction: column;
+  
+    gap: 2px;
+  
+    min-width: 0;
+  }
+  
+  .home-page .hero-stat-card strong {
+    font-size: 13px;
+  
+    color: #0f172a;
+  
+    font-weight: 700;
+  
+    white-space: nowrap;
+  }
+  
+  .home-page .hero-stat-card small {
+    font-size: 10.5px;
+  
+    color: #64748b;
+  
+    font-weight: 500;
+  
+    white-space: nowrap;
+  }
+  
+  
+  /* =========================================================
+     FLOATING CARD POSITIONS
+  ========================================================= */
+  
+  .home-page .hero-card-rating {
+    top: 15px;
+    left: 20px;
+  }
+  
+  .home-page .hero-card-delivery {
+    top: 15px;
+    right: 20px;
+  }
+  
+  .home-page .hero-card-best {
+    bottom: 15px;
+    left: 20px;
+  }
+  
+  .home-page .hero-card-price {
+    bottom: 15px;
+    right: 20px;
+  }
+  
+  .home-page .hero-card-rating .hero-stat-icon {
+    background: #fffbec;
+  }
+  
+  .home-page .hero-card-delivery .hero-stat-icon {
+    background: #f0fdf4;
+  }
+  
+  .home-page .hero-card-best .hero-stat-icon {
+    background: #fff5f0;
+  }
+  
+  .home-page .hero-card-price .hero-stat-icon {
+    background: #eff6ff;
+  }
+  
+  
+  /* =========================================================
+     SEARCH RESULTS WRAPPER
+  ========================================================= */
+  
+  .home-page .home-search-results {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  
+  /* =========================================================
+     SEARCH RESULT TITLE
+  ========================================================= */
+  
+  .home-page .home-search-result-title {
+    width: 100%;
+    max-width: 1350px;
+  
+    margin: 0 auto;
+  
+    padding: 20px 30px 10px;
+  
+    box-sizing: border-box;
+  
+    text-align: center;
+  }
+  
+  .home-page .home-search-result-title span {
+    display: inline-block;
+  
+    margin-bottom: 8px;
+  
+    color: #ff6b35;
+  
+    font-size: 14px;
+  
+    font-weight: 700;
+  }
+  
+  .home-page .home-search-result-title h2 {
+    margin: 0;
+  
+    color: #172033;
+  
+    font-size: 30px;
+  
+    line-height: 1.2;
+  
+    font-weight: 800;
+  }
+  
+  .home-page .home-search-result-title p {
+    margin: 8px 0 0;
+  
+    color: #64748b;
+  
+    font-size: 14px;
+  }
+  
+  
+  /* =========================================================
+     HOME RESTAURANT AREA
+     IMPORTANT:
+     These styles are scoped ONLY to Home.
+  ========================================================= */
+  
+  .home-page .home-restaurants-area {
+    width: 100%;
+  
+    box-sizing: border-box;
+  
+    padding: 25px 0 55px;
+  }
+  
+  
+  /* =========================================================
+     HOME RESTAURANT SECTION
+  ========================================================= */
+  
+  .home-page .home-restaurants-area .restaurant-section {
+    width: 100%;
+    max-width: 1350px;
+  
+    margin: 0 auto;
+  
+    padding: 0 30px 0;
+  
+    box-sizing: border-box;
+  }
+  
+  
+  /* =========================================================
+     HOME RESTAURANT HEADING
+  ========================================================= */
+  
+  .home-page
+  .home-restaurants-area
+  .restaurant-section
+  .section-heading {
+    width: 100%;
+  
+    margin: 0 0 28px;
+  
+    padding: 0;
+  
+    text-align: center;
+  }
+  
+  .home-page
+  .home-restaurants-area
+  .restaurant-section
+  .section-heading span {
+    display: inline-flex;
+  
+    align-items: center;
+    justify-content: center;
+  
+    margin-bottom: 10px;
+  
+    color: #ff6b35;
+  
+    font-size: 15px;
+  
+    font-weight: 700;
+  
+    letter-spacing: 0.2px;
+  }
+  
+  .home-page
+  .home-restaurants-area
+  .restaurant-section
+  .section-heading h2 {
+    margin: 0;
+  
+    color: #172033;
+  
+    font-size: 38px;
+  
+    line-height: 1.15;
+  
+    font-weight: 800;
+  
+    letter-spacing: -0.8px;
+  }
+  
+  .home-page
+  .home-restaurants-area
+  .restaurant-section
+  .section-heading p {
+    margin: 9px 0 0;
+  
+    color: #64748b;
+  
+    font-size: 15px;
+  
+    line-height: 1.5;
+  }
+  
+  
+  /* =========================================================
+     HOME RESTAURANT GRID
+  ========================================================= */
+  
+  .home-page
+  .home-restaurants-area
+  .restaurant-section
+  .restaurant-grid {
+    width: 100%;
+  
+    max-width: none;
+  
+    margin: 0;
+  
+    padding: 0;
+  
+    display: grid;
+  
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  
+    gap: 24px;
+  
+    box-sizing: border-box;
+  }
+  
+  
+  /* =========================================================
+     HOME RESTAURANT CARD
+  ========================================================= */
+  
+  .home-page
+  .home-restaurants-area
+  .restaurant-section
+  .restaurant-card {
+    min-width: 0;
+  
+    background: #fff;
+  
+    border: 1px solid #eef0f3;
+  
+    border-radius: 20px;
+  
+    overflow: hidden;
+  
+    box-shadow:
+      0 10px 30px rgba(15, 23, 42, 0.08);
+  
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  
+  .home-page
+  .home-restaurants-area
+  .restaurant-section
+  .restaurant-card:hover {
+    transform: translateY(-6px);
+  
+    box-shadow:
+      0 18px 40px rgba(255, 107, 53, 0.15);
+  }
+  
+  
+  /* =========================================================
+     HOME RESTAURANT IMAGE
+  ========================================================= */
+  
+  .home-page
+  .home-restaurants-area
+  .restaurant-section
+  .restaurant-image {
+    position: relative;
+  
+    width: 100%;
+  
+    height: 245px;
+  
+    overflow: hidden;
+  
+    aspect-ratio: auto;
+  }
+  
+  .home-page
+  .home-restaurants-area
+  .restaurant-section
+  .restaurant-image img {
+    width: 100%;
+    height: 100%;
+  
+    display: block;
+  
+    object-fit: cover;
+  
+    transition:
+      transform 0.5s ease;
+  }
+  
+  .home-page
+  .home-restaurants-area
+  .restaurant-section
+  .restaurant-card:hover
+  .restaurant-image
+  img {
+    transform: scale(1.06);
+  }
+  
+  
+  /* =========================================================
+     HOME RESTAURANT CONTENT
+  ========================================================= */
+  
+  .home-page
+  .home-restaurants-area
+  .restaurant-section
+  .restaurant-content {
+    padding: 20px;
+  }
+  
+  .home-page
+  .home-restaurants-area
+  .restaurant-section
+  .restaurant-content h3 {
+    margin: 0 0 7px;
+  
+    color: #172033;
+  
+    font-size: 24px;
+  
+    line-height: 1.2;
+  
+    font-weight: 800;
+  }
+  
+  .home-page
+  .home-restaurants-area
+  .restaurant-section
+  .restaurant-content p {
+    margin: 0 0 14px;
+  
+    color: #737b87;
+  
+    font-size: 14px;
+  
+    line-height: 1.5;
+  }
+  
+  
+  /* =========================================================
+     HOME RESTAURANT FOOTER
+  ========================================================= */
+  
+  .home-page
+  .home-restaurants-area
+  .restaurant-section
+  .restaurant-footer {
+    display: flex;
+  
+    align-items: center;
+  
+    justify-content: flex-start;
+  
+    gap: 10px;
+  
+    color: #555;
+  
+    font-size: 14px;
+  
+    font-weight: 600;
+  }
+  
+  .home-page
+  .home-restaurants-area
+  .restaurant-section
+  .restaurant-footer span {
+    display: flex;
+  
+    align-items: center;
+  
+    gap: 7px;
+  
+    color: #4b5563;
+  }
+  
+  
+  /* =========================================================
+     HOME DELIVERY
+  ========================================================= */
+  
+  .home-page
+  .home-restaurants-area
+  .restaurant-section
+  .restaurant-delivery {
+    margin-top: 14px;
+  
+    display: flex;
+  
+    align-items: center;
+  
+    gap: 7px;
+  
+    color: #ff6b35;
+  
+    font-size: 14px;
+  
+    font-weight: 700;
+  }
+  
+  
+  /* =========================================================
+     HOME STATUS
+  ========================================================= */
+  
+  .home-page
+  .home-restaurants-area
+  .restaurant-section
+  .status {
+    position: absolute;
+  
+    left: 14px;
+    bottom: 14px;
+  
+    z-index: 3;
+  
+    display: inline-flex;
+  
+    align-items: center;
+  
+    gap: 5px;
+  
+    padding: 6px 11px;
+  
+    border-radius: 30px;
+  
+    background: rgba(22, 163, 74, 0.15);
+  
+    color: #16a34a;
+  
+    font-size: 12px;
+  
+    font-weight: 700;
+  }
+  
+  .home-page
+  .home-restaurants-area
+  .restaurant-section
+  .status-closed {
+    background: rgba(220, 38, 38, 0.15);
+  
+    color: #dc2626;
+  }
+  
+  
+  /* =========================================================
+     HOME WISHLIST
+  ========================================================= */
+  
+  .home-page
+  .home-restaurants-area
+  .restaurant-section
+  .wishlist-btn {
+    position: absolute;
+  
+    top: 14px;
+    left: 14px;
+  
+    z-index: 4;
+  
+    width: 40px;
+    height: 40px;
+  
+    padding: 0;
+  
+    border: none;
+  
+    border-radius: 50%;
+  
+    background: rgba(255, 255, 255, 0.95);
+  
+    color: #ff4d4f;
+  
+    display: flex;
+  
+    align-items: center;
+    justify-content: center;
+  
+    font-size: 16px;
+  
+    cursor: pointer;
+  
+    box-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.12);
+  
+    transition:
+      transform 0.2s ease,
+      background 0.2s ease,
+      color 0.2s ease;
+  }
+  
+  .home-page
+  .home-restaurants-area
+  .restaurant-section
+  .wishlist-btn:hover,
+  .home-page
+  .home-restaurants-area
+  .restaurant-section
+  .wishlist-btn.liked {
+    background: #ff4d4f;
+  
+    color: #fff;
+  }
+  
+  .home-page
+  .home-restaurants-area
+  .restaurant-section
+  .wishlist-btn:active {
+    transform: scale(0.9);
+  }
+  
+  
+  /* =========================================================
+     HOME RATING
+  ========================================================= */
+  
+  .home-page
+  .home-restaurants-area
+  .restaurant-section
+  .rating {
+    position: absolute;
+  
+    top: 14px;
+    right: 14px;
+  
+    z-index: 4;
+  
+    display: flex;
+  
+    align-items: center;
+  
+    gap: 6px;
+  
+    padding: 6px 12px;
+  
+    border-radius: 30px;
+  
+    background: rgba(255, 255, 255, 0.95);
+  
+    color: #222;
+  
+    font-size: 13px;
+  
+    font-weight: 700;
+  
+    box-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+  
+  
+  /* =========================================================
+     HOME VIEW MENU BUTTON
+  ========================================================= */
+  
+  .home-page
+  .home-restaurants-area
+  .restaurant-section
+  .view-menu-btn {
+    width: 100%;
+  
+    margin-top: 16px;
+  
+    padding: 13px;
+  
+    border: none;
+  
+    border-radius: 12px;
+  
+    background: linear-gradient(
+      135deg,
+      #ff6b35,
+      #ff4d1f
+    );
+  
+    color: #fff;
+  
+    font-size: 15px;
+  
+    font-weight: 700;
+  
+    letter-spacing: 0.1px;
+  
+    cursor: pointer;
+  
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      background 0.2s ease;
+  }
+  
+  .home-page
+  .home-restaurants-area
+  .restaurant-section
+  .view-menu-btn:hover {
+    background: linear-gradient(
+      135deg,
+      #f45b29,
+      #e94619
+    );
+  
+    transform: translateY(-2px);
+  
+    box-shadow:
+      0 8px 18px rgba(255, 107, 53, 0.25);
+  }
+  
+  
+  /* =========================================================
+     HOME EMPTY STATE
+  ========================================================= */
+  
+  .home-page
+  .home-restaurants-area
+  .restaurant-section
+  .restaurant-empty {
+    width: 100%;
+  
+    padding: 50px 20px;
+  
+    text-align: center;
+  
+    background: #fff;
+  
+    border-radius: 18px;
+  
+    box-shadow:
+      0 8px 25px rgba(15, 23, 42, 0.06);
+  
+    box-sizing: border-box;
+  }
+  
+  
+  /* =========================================================
+     CATEGORIES / FOOD SPACING
+  ========================================================= */
+  
+  .home-page .home-categories-area {
+    width: 100%;
+  }
+  
+  .home-page .home-food-area {
+    width: 100%;
+  }
+  
+  
+  /* =========================================================
+     TABLET
+  ========================================================= */
+  
+  @media (max-width: 1100px) {
+  
+    .home-page .hero-section {
+      gap: 30px;
+  
+      padding:
+        40px 20px 35px;
+    }
+  
+    .home-page .hero-left h1 {
+      font-size: 42px;
+    }
+  
+    .home-page .hero-food-image {
+      width: 380px;
+      height: 275px;
+    }
+  
+    .home-page .hero-stat-card {
+      width: 165px;
+  
+      padding:
+        8px 10px;
+    }
+  
+    .home-page
+    .home-restaurants-area
+    .restaurant-section
+    .restaurant-grid {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    }
+  }
+  
+  
+  /* =========================================================
+     TABLET / MOBILE
+  ========================================================= */
+  
+  @media (max-width: 992px) {
+  
+    .home-page .hero-section {
+      flex-direction: column;
+  
+      text-align: center;
+  
+      padding:
+        40px 20px 30px;
+    }
+  
+    .home-page .hero-left {
+      width: 100%;
+    }
+  
+    .home-page .hero-left p {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  
+    .home-page .hero-buttons {
+      justify-content: center;
+    }
+  
+    .home-page .hero-right {
+      width: 100%;
+  
+      max-width: 500px;
+  
+      min-height: 390px;
+  
+      margin-top: 5px;
+    }
+  
+    .home-page .hero-food-image {
+      width: 350px;
+      height: 250px;
+    }
+  
+    .home-page .hero-card-rating {
+      top: 5px;
+      left: 10px;
+    }
+  
+    .home-page .hero-card-delivery {
+      top: 5px;
+      right: 10px;
+    }
+  
+    .home-page .hero-card-best {
+      bottom: 5px;
+      left: 10px;
+    }
+  
+    .home-page .hero-card-price {
+      bottom: 5px;
+      right: 10px;
+    }
+  
+    .home-page
+    .home-restaurants-area
+    .restaurant-section
+    .section-heading h2 {
+      font-size: 34px;
+    }
+  }
+  
+  
+  /* =========================================================
+     MOBILE
+  ========================================================= */
+  
+  @media (max-width: 650px) {
+  
+    .home-page .hero-section {
+      padding:
+        30px 16px 25px;
+  
+      gap: 25px;
+    }
+  
+    .home-page .hero-left h1 {
+      font-size: 32px;
+    }
+  
+    .home-page .hero-left p {
+      font-size: 14.5px;
+    }
+  
+    .home-page .hero-buttons {
+      flex-direction: column;
+  
+      width: 100%;
+    }
+  
+    .home-page .order-btn,
+    .home-page .menu-btn-hero {
+      width: 100%;
+  
+      padding:
+        12px 20px;
+    }
+  
+    .home-page .hero-right {
+      min-height: 330px;
+    }
+  
+    .home-page .hero-food-image {
+      width: 270px;
+      height: 195px;
+  
+      border-width: 3px;
+  
+      border-radius: 16px;
+    }
+  
+    .home-page .hero-stat-card {
+      width: 130px;
+  
+      min-height: 52px;
+  
+      padding:
+        6px 8px;
+  
+      gap: 6px;
+  
+      border-radius: 10px;
+    }
+  
+    .home-page .hero-stat-icon {
+      width: 28px;
+      height: 28px;
+  
+      font-size: 13px;
+  
+      border-radius: 6px;
+    }
+  
+    .home-page .hero-stat-card strong {
+      font-size: 11px;
+    }
+  
+    .home-page .hero-stat-card small {
+      font-size: 8.5px;
+    }
+  
+    .home-page .hero-card-rating {
+      top: 0;
+      left: 0;
+    }
+  
+    .home-page .hero-card-delivery {
+      top: 0;
+      right: 0;
+    }
+  
+    .home-page .hero-card-best {
+      bottom: 0;
+      left: 0;
+    }
+  
+    .home-page .hero-card-price {
+      bottom: 0;
+      right: 0;
+    }
+  
+  
+    /* -----------------------------------------
+       MOBILE RESTAURANTS
+    ----------------------------------------- */
+  
+    .home-page .home-restaurants-area {
+      padding:
+        20px 0 40px;
+    }
+  
+    .home-page
+    .home-restaurants-area
+    .restaurant-section {
+      padding:
+        0 16px;
+    }
+  
+    .home-page
+    .home-restaurants-area
+    .restaurant-section
+    .section-heading {
+      margin-bottom: 22px;
+  
+      text-align: center;
+    }
+  
+    .home-page
+    .home-restaurants-area
+    .restaurant-section
+    .section-heading h2 {
+      font-size: 29px;
+    }
+  
+    .home-page
+    .home-restaurants-area
+    .restaurant-section
+    .section-heading p {
+      font-size: 14px;
+    }
+  
+    .home-page
+    .home-restaurants-area
+    .restaurant-section
+    .restaurant-grid {
+      grid-template-columns: 1fr;
+  
+      gap: 18px;
+    }
+  
+    .home-page
+    .home-restaurants-area
+    .restaurant-section
+    .restaurant-image {
+      height: 220px;
+    }
+  
+    .home-page
+    .home-restaurants-area
+    .restaurant-section
+    .restaurant-content {
+      padding: 18px;
+    }
+  
+    .home-page
+    .home-restaurants-area
+    .restaurant-section
+    .restaurant-content h3 {
+      font-size: 22px;
+    }
+  
+    .home-page
+    .home-search-result-title {
+      padding:
+        15px 16px 15px;
+    }
+  
+    .home-page
+    .home-search-result-title h2 {
+      font-size: 25px;
+    }
+  }

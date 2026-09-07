@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html,
+body,
+#root{
+    width:100%;
+    min-height:100vh;
+}
+
+body{
+    background:#FFF8F2;
+    color:#222;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+ul{
+    list-style:none;
+}
+
+/* ==========================
+   SweetAlert Toast Position
+========================== */
+
+.swal2-container.swal2-top-end{
+    top:95px !important;
+    right:20px !important;
+}
+
+.swal2-popup.swal2-toast{
+    border-radius:14px !important;
+    box-shadow:0 10px 30px rgba(0,0,0,.15) !important;
+}
