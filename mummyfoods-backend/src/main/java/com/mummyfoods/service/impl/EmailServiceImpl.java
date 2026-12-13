@@ -1,66 +1,83 @@
+
 package com.mummyfoods.service.impl;
 
-import org.springframework.core.io.ByteArrayResource;
-import org.springframework.mail.javamail.JavaMailSender;
-import org.springframework.mail.javamail.MimeMessageHelper;
+import java.util.Base64;
+import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientResponseException;
 
 import com.mummyfoods.entity.Order;
 import com.mummyfoods.repository.OrderRepository;
 import com.mummyfoods.service.EmailService;
 import com.mummyfoods.service.InvoiceService;
 
-import jakarta.mail.internet.MimeMessage;
-
 @Service
 public class EmailServiceImpl implements EmailService {
 
-    private final JavaMailSender mailSender;
+    private static final Logger log =
+            LoggerFactory.getLogger(EmailServiceImpl.class);
+
     private final OrderRepository orderRepository;
     private final InvoiceService invoiceService;
+    private final RestClient restClient;
+
+    @Value("${brevo.api.key}")
+    private String apiKey;
+
+    @Value("${brevo.sender.email}")
+    private String senderEmail;
+
+    @Value("${brevo.sender.name:MummyFoods}")
+    private String senderName;
 
     public EmailServiceImpl(
-            JavaMailSender mailSender,
             OrderRepository orderRepository,
             InvoiceService invoiceService) {
 
-        this.mailSender = mailSender;
         this.orderRepository = orderRepository;
         this.invoiceService = invoiceService;
+
+        this.restClient = RestClient.builder()
+                .baseUrl("https://api.brevo.com/v3")
+                .build();
     }
 
     @Override
-    public void sendOrderConfirmationEmailWithInvoice(Long orderId) throws Exception {
+    public void sendOrderConfirmationEmailWithInvoice(
+            Long orderId) throws Exception {
 
         Order order = orderRepository.findById(orderId)
-                .orElseThrow(() -> new RuntimeException("Order not found"));
+                .orElseThrow(() ->
+                        new RuntimeException("Order not found"));
 
         byte[] invoice = invoiceService.generateInvoice(orderId);
 
-        MimeMessage message = mailSender.createMimeMessage();
+        String subject = "MummyFoods - Order Confirmation";
 
-        MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
-
-        helper.setTo(order.getUser().getEmail());
-
-        helper.setSubject("MummyFoods - Order Confirmation");
-
-        helper.setText(
+        String message =
                 "Hello " + order.getUser().getFullName() + ",\n\n"
                 + "Your order has been confirmed successfully.\n\n"
-                + "Order ID : " + order.getId() + "\n"
-                + "Amount : ₹" + order.getTotalAmount() + "\n"
-                + "Status : " + order.getStatus() + "\n\n"
+                + "Order ID: " + order.getId() + "\n"
+                + "Amount: ₹" + order.getTotalAmount() + "\n"
+                + "Status: " + order.getStatus() + "\n\n"
                 + "Please find your invoice attached.\n\n"
-                + "Thank you for ordering with MummyFoods!"
-        );
+                + "Thank you for ordering with MummyFoods!";
 
-        helper.addAttachment(
-                "invoice-" + orderId + ".pdf",
-                new ByteArrayResource(invoice)
+        sendEmail(
+                order.getUser().getEmail(),
+                subject,
+                message,
+                invoice,
+                "invoice-" + orderId + ".pdf"
         );
-
-        mailSender.send(message);
     }
 
     @Override
@@ -74,8 +91,9 @@ public class EmailServiceImpl implements EmailService {
                 "MummyFoods - Verify Your Email",
                 fullName,
                 "Your MummyFoods registration OTP is: " + otp
-                        + "\n\nThis OTP is valid for 10 minutes."
-                        + "\nIf you did not request registration, please ignore this email."
+                + "\n\nThis OTP is valid for 10 minutes."
+                + "\nIf you did not request registration, "
+                + "please ignore this email."
         );
     }
 
@@ -90,8 +108,9 @@ public class EmailServiceImpl implements EmailService {
                 "MummyFoods - Password Reset OTP",
                 fullName,
                 "Your MummyFoods password reset OTP is: " + otp
-                        + "\n\nThis OTP is valid for 10 minutes."
-                        + "\nIf you did not request a password reset, please ignore this email."
+                + "\n\nThis OTP is valid for 10 minutes."
+                + "\nIf you did not request a password reset, "
+                + "please ignore this email."
         );
     }
 
@@ -101,31 +120,80 @@ public class EmailServiceImpl implements EmailService {
             String fullName,
             String otpMessage) {
 
+        String name = (fullName == null || fullName.isBlank())
+                ? "there"
+                : fullName;
+
+        String message =
+                "Hello " + name + ",\n\n"
+                + otpMessage
+                + "\n\nRegards,\n"
+                + "MummyFoods Team";
+
+        sendEmail(email, subject, message, null, null);
+    }
+
+    private void sendEmail(
+            String email,
+            String subject,
+            String message,
+            byte[] attachment,
+            String attachmentName) {
+
+        Map<String, Object> body = new HashMap<>();
+
+        body.put("sender", Map.of(
+                "name", senderName,
+                "email", senderEmail
+        ));
+
+        body.put("to", List.of(
+                Map.of("email", email)
+        ));
+
+        body.put("subject", subject);
+        body.put("textContent", message);
+
+        if (attachment != null) {
+
+            body.put("attachment", List.of(
+                    Map.of(
+                            "name", attachmentName,
+                            "content", Base64.getEncoder()
+                                    .encodeToString(attachment)
+                    )
+            ));
+        }
+
         try {
-            MimeMessage message = mailSender.createMimeMessage();
 
-            MimeMessageHelper helper =
-                    new MimeMessageHelper(message, false, "UTF-8");
+            restClient.post()
+                    .uri("/smtp/email")
+                    .header("api-key", apiKey)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .accept(MediaType.APPLICATION_JSON)
+                    .body(body)
+                    .retrieve()
+                    .toBodilessEntity();
 
-            helper.setTo(email);
-            helper.setSubject(subject);
+            log.info("Email accepted by Brevo");
 
-            String name = (fullName == null || fullName.isBlank())
-                    ? "there"
-                    : fullName;
+        } catch (RestClientResponseException ex) {
 
-            helper.setText(
-                    "Hello " + name + ",\n\n"
-                    + otpMessage
-                    + "\n\nRegards,\n"
-                    + "MummyFoods Team"
+            log.error("Brevo API failed with HTTP status: {}",
+                    ex.getStatusCode());
+
+            throw new RuntimeException(
+                    "Unable to send email. Please try again later."
             );
 
-            mailSender.send(message);
-
         } catch (Exception ex) {
+
+            log.error("Email request failed: {}",
+                    ex.getClass().getSimpleName());
+
             throw new RuntimeException(
-                    "Unable to send OTP email. Please try again later."
+                    "Unable to send email. Please try again later."
             );
         }
     }
