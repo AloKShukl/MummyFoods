@@ -1,5 +1,11 @@
 import { useEffect, useState } from "react";
 
+
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL ||
+  "http://localhost:8080/api/v1"
+).replace(/\/+$/, "");
+
 function AdminFoodItems() {
   const [foodItems, setFoodItems] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -38,7 +44,7 @@ const [newFoodItem, setNewFoodItem] = useState({
 
       const token = localStorage.getItem("token");
 
-      const response = await fetch("http://localhost:8080/api/v1/food-items", {
+      const response = await fetch(`${API_BASE_URL}/food-items`, {
         headers: {
           Authorization: `Bearer ${token}`,
           Accept: "*/*",
@@ -74,7 +80,7 @@ const [newFoodItem, setNewFoodItem] = useState({
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:8080/api/v1/food-items/${editingItem.id}`,
+        `${API_BASE_URL}/food-items/${editingItem.id}`,
         {
           method: "PUT",
           headers: {
@@ -134,7 +140,7 @@ const [newFoodItem, setNewFoodItem] = useState({
       const token = localStorage.getItem("token");
   
       const response = await fetch(
-        `http://localhost:8080/api/v1/food-items/${item.id}`,
+        `${API_BASE_URL}/food-items/${item.id}`,
         {
           method: "DELETE",
           headers: {
@@ -176,7 +182,7 @@ const [newFoodItem, setNewFoodItem] = useState({
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:8080/api/v1/food-items/${item.id}/toggle-status`,
+        `${API_BASE_URL}/food-items/${item.id}/toggle-status`,
         {
           method: "PUT",
           headers: {
@@ -222,7 +228,7 @@ const [newFoodItem, setNewFoodItem] = useState({
       const token = localStorage.getItem("token");
   
       const response = await fetch(
-        "http://localhost:8080/api/v1/food-items",
+        `${API_BASE_URL}/food-items`,
         {
           method: "POST",
           headers: {
