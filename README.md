@@ -4,7 +4,7 @@
 
 ### Full-Stack Food Ordering Platform
 
-A production-deployed food ordering application built with **React**, **Spring Boot**, **MySQL** and **AWS**.
+A full-stack food ordering application built with **React**, **Spring Boot**, **MySQL** and **AWS**.
 
 [![Java](https://img.shields.io/badge/Java-17-orange?logo=openjdk)](#)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-brightgreen?logo=springboot)](#)
@@ -12,7 +12,11 @@ A production-deployed food ordering application built with **React**, **Spring B
 [![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white)](#)
 [![AWS](https://img.shields.io/badge/AWS-EC2%20%7C%20RDS-FF9900?logo=amazonaws&logoColor=white)](#)
 
-[🌐 Live Demo](http://18.206.33.245) • [💻 GitHub Repo](https://github.com/AlokShukl/MummyFoods)
+<a href="https://mummyfoods-frontend.onrender.com/"><img src="https://img.shields.io/badge/🚀_View_Project-238636?style=for-the-badge" alt="View Project" /></a>
+<a href="https://github.com/AloKShukl/MummyFoods"><img src="https://img.shields.io/badge/💻_GitHub_Repo-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repo" /></a>
+<a href="http://18.206.33.245"><img src="https://img.shields.io/badge/🌐_AWS_Demo-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" alt="AWS Demo" /></a>
+
+<sub>⏳ The View Project link runs on free hosting and may take a minute to wake up after inactivity.</sub>
 
 </div>
 
@@ -20,7 +24,7 @@ A production-deployed food ordering application built with **React**, **Spring B
 
 ## 📌 About
 
-**MummyFoods** is a full-stack online food ordering platform with a **customer application** and an **admin management panel**. It covers the complete flow — authentication, food discovery, cart, checkout, orders, and administration — deployed on AWS with a React frontend, Spring Boot backend, Nginx reverse proxy, and AWS RDS MySQL database.
+**MummyFoods** is a full-stack online food ordering platform with a **customer application** and an **admin management panel**. It covers the complete flow — authentication, food discovery, cart, checkout, orders, and administration — built with a React frontend, Spring Boot backend and MySQL database, with deployment on AWS using Nginx as a reverse proxy and AWS RDS.
 
 ---
 
@@ -38,7 +42,6 @@ A production-deployed food ordering application built with **React**, **Spring B
 - [Configuration](#-configuration)
 - [Deployment Process](#-deployment-process)
 - [Production Verification](#-production-verification)
-- [Interview Explanation](#-interview-explanation)
 - [Project Summary](#-project-summary)
 - [Current Status](#-current-status)
 - [Developer](#-developer)
@@ -310,7 +313,7 @@ Dashboard
 
 **1. Clone the repository**
 ```bash
-git clone https://github.com/AlokShukl/MummyFoods.git
+git clone https://github.com/AloKShukl/MummyFoods.git
 cd MummyFoods
 ```
 
@@ -386,18 +389,6 @@ Local Development → Test Application → Push Code to GitHub
 | Admin workflows | ✅ |
 | Nginx config validation | ✅ |
 | Backend & Nginx systemd services | ✅ |
-
----
-
-## 🎯 Interview Explanation
-
-**Project introduction**
-
-> MummyFoods is a full-stack online food ordering platform that I developed using React for the frontend and Spring Boot for the backend. I implemented JWT authentication, email OTP verification, password reset, restaurant and food management, cart, wishlist, checkout, orders and an admin panel. I deployed the application on AWS EC2, used Nginx as a reverse proxy, and connected the backend to an AWS RDS MySQL database.
-
-**Deployment explanation**
-
-> I built the React application using Vite and deployed the production build through Nginx on EC2. The Spring Boot application runs as a systemd service on port 8080. Nginx handles public HTTP traffic and forwards API requests to Spring Boot. The backend connects to MySQL hosted on AWS RDS. I also configured Security Groups and an Elastic IP for controlled and stable access.
 
 ---
 
@@ -478,8 +469,8 @@ Local Development → Test Application → Push Code to GitHub
 **Alok Shukla**
 Java / Spring Boot / React Full-Stack Developer
 
-[![GitHub](https://img.shields.io/badge/GitHub-AlokShukl-181717?logo=github)](https://github.com/AlokShukl)
-[![Repo](https://img.shields.io/badge/Repo-MummyFoods-181717?logo=github)](https://github.com/AlokShukl/MummyFoods)
+[![GitHub](https://img.shields.io/badge/GitHub-AloKShukl-181717?logo=github)](https://github.com/AloKShukl)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-alok--shukla007-0077B5?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/alok-shukla007)
 
 <div align="center">
 
